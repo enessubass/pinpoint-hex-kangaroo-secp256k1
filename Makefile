@@ -1,5 +1,5 @@
 CC        ?= cc
-CFLAGS    := -O3 -march=native -pthread -std=c11 -Wall -Wextra
+CFLAGS    := -O3 -march=native -pthread -std=c11 -D_GNU_SOURCE -Wall -Wextra
 BUILD_DIR := build
 
 LAKE      := $(shell if [ -x /opt/homebrew/bin/lake ]; then echo /opt/homebrew/bin/lake; else echo lake; fi)

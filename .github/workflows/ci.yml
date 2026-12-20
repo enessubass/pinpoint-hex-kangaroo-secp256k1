@@ -14,7 +14,8 @@ jobs:
         run: make build
       - name: Run variational Euler-Lagrange solver and validate certificates
         run: |
-          ./build/variational_el_solver | head -n 40
+          ./build/variational_el_solver > /tmp/el_out.txt
+          head -n 40 /tmp/el_out.txt
           python3 - <<'PY'
           import json
           from pathlib import Path
