@@ -1,0 +1,26 @@
+# Build artifacts
+build/
+*.o
+*.so
+*.dylib
+*.a
+
+# Lean 4 build cache
+lean4/.lake/
+
+# Python / Sage caches
+__pycache__/
+*.pyc
+*.pyo
+*.sage.py
+
+# LaTeX intermediates
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.bbl
+paper/*.blg
+paper/*.toc
+
+# OS
+.DS_Store

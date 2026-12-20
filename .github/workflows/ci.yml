@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  c11-and-certificates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build 256-bit secp256k1 C11 engines
+        run: make build
+      - name: Run variational Euler-Lagrange solver and validate certificates
+        run: |
+          ./build/variational_el_solver | head -n 40
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          certs = sorted(Path("data").glob("*.json"))
+          assert len(certs) >= 1, "Missing JSON certificates"
+          for c in certs:
+              data = json.loads(c.read_text(encoding="utf-8"))
+              assert data, f"Empty JSON certificate: {c}"
+          print(f"OK {len(certs)} JSON certificates parsed.")
+          pdf = Path("paper/paper.pdf")
+          assert pdf.exists() and pdf.stat().st_size > 100_000, "paper/paper.pdf missing or too small"
+          print(f"OK paper/paper.pdf ({pdf.stat().st_size} bytes)")
+          PY
+
+  lean4-formal:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan and Lean 4 toolchain
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+      - name: Audit zero sorry/admit/axiom and build Lean 4.36.0 proofs
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          for f in sorted(Path("lean4").glob("*.lean")):
+              txt = f.read_text(encoding="utf-8")
+              cleaned = re.sub(r"/-.*?-/", "", txt, flags=re.S)
+              cleaned = re.sub(r"--.*", "", cleaned)
+              for bad in [r"\bsorry\b", r"\badmit\b", r"\bnative_decide\b", r"^\s*axiom\b"]:
+                  assert not re.search(bad, cleaned, flags=re.M), f"Forbidden token {bad} in {f}"
+          print("OK Lean 4 static audit passed (0 sorry, 0 admit, 0 custom axioms).")
+          PY
+          cd lean4
+          lake build

@@ -1,0 +1,9 @@
+name = "lean4_hex_kangaroo"
+version = "0.1.0"
+defaultTargets = ["HexKangaroo", "AuditAxioms"]
+
+[[lean_lib]]
+name = "HexKangaroo"
+
+[[lean_lib]]
+name = "AuditAxioms"

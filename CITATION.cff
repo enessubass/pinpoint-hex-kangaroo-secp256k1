@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software, proofs, or paper, please cite it as below."
+title: "Pinpoint and Variational 2D Hexagonal-Eisenstein mu6-Kangaroo on Real 256-Bit secp256k1: Continuous Infimum c*_hex = 0.660001 sqrt(W), Multi-Target 0.1187 sqrt(W), and the Exact 1D-to-2D GLV Phase Diagram"
+authors:
+  - family-names: "Subas"
+    given-names: "Enes"
+date-released: "2026-12-20"
+version: "1.0.0"
+license: MIT
+repository-code: "https://github.com/enessubass/pinpoint-hex-kangaroo-secp256k1"
+keywords:
+  - secp256k1
+  - ECDLP
+  - Pollard-Kangaroo
+  - GLV-Endomorphism
+  - Eisenstein-Integers
+  - Euler-Lagrange
+  - Lean4
