@@ -1,5 +1,7 @@
 # Pinpoint 2D Hexagonal-Eisenstein $\mu_6$-Kangaroo on Real 256-Bit `secp256k1`, Euler–Lagrange Variational Infimum $c_{\text{hex}}^* = 0.660001\sqrt{W}$, and the 1D→2D GLV Phase Transition
 
+[![CI](https://github.com/enessubass/pinpoint-hex-kangaroo-secp256k1/actions/workflows/ci.yml/badge.svg)](https://github.com/enessubass/pinpoint-hex-kangaroo-secp256k1/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/enessubass/pinpoint-hex-kangaroo-secp256k1)](https://github.com/enessubass/pinpoint-hex-kangaroo-secp256k1/releases/tag/v1.0.0) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25453916.svg)](https://doi.org/10.5281/zenodo.25453916) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 [![C11 8-Core](https://img.shields.io/badge/C11-256--bit%20secp256k1%2030.2%20Mops%2Fs-blue)](#headline-results)
 [![Lean 4.36.0](https://img.shields.io/badge/Lean%204.36.0-22%20theorems%20%7C%200%20sorry-brightgreen)](#formal-verification-22-lean-4360-theorems)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
