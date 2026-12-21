@@ -6,6 +6,7 @@ authors:
     given-names: "Enes"
 date-released: "2026-12-20"
 version: "1.0.0"
+doi: "10.5281/zenodo.25453916"
 license: MIT
 repository-code: "https://github.com/enessubass/pinpoint-hex-kangaroo-secp256k1"
 keywords:
